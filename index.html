@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>if (location.hostname === "coolgrizlly.github.io") location.replace("https://hafsaka.netlify.app/" + location.pathname.replace(/^\/hafsaka\/?/, "") + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הפסקה! – המשחק</title>
 <meta name="claude:search" content="The Hebrew home page of a 3D school chase game called הפסקה! (Recess). A cinematic scroll opening shows a rattling school locker that swings open and pulls you into the game, then presents the two sides, a sideways tour of the school, the bully's radar, the kids' gadgets, characters made from a photo, what is new and what may come next. Locker blue, bus yellow and red. Also: game landing page, indie game, hide and seek, chase game.">
@@ -10,10 +11,14 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="הפסקה! – המשחק">
 <meta property="og:description" content="תברחו מהבריון, תתחבאו ותצילו את החברים מהלוקרים לפני שהפעמון מצלצל.">
-<meta property="og:url" content="https://coolgrizlly.github.io/hafsaka/">
-<meta property="og:image" content="https://coolgrizlly.github.io/hafsaka/img/thumb.jpg">
+<meta property="og:url" content="https://hafsaka.netlify.app/">
+<meta property="og:image" content="https://hafsaka.netlify.app/img/thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#163a8f">
+<meta name="apple-mobile-web-app-title" content="הפסקה!">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='1' width='22' height='30' rx='3' fill='%232b62d9'/><path d='M10 7h12M10 11h12M10 15h12' stroke='%23122a66' stroke-width='2'/><circle cx='23' cy='21' r='2' fill='%23ffc928'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,6 +88,9 @@ p{margin:0}
   .slip.b{display:none}
 }
 
+#burst{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.cta.big{min-height:58px;padding-inline:var(--sc-7);font-size:var(--sc-t-lg)}
+
 /* ---------- 2 · two sides ---------- */
 .sides{background:var(--paper);padding-block:var(--sc-section)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);margin-top:var(--sc-7)}
@@ -145,14 +153,21 @@ p{margin:0}
 /* ---------- 8 · play ---------- */
 .play{background:var(--bus);padding-block:var(--sc-section) var(--sc-7)}
 .play h2{font-size:clamp(4rem,2rem + 9vw,10.5rem);line-height:.82}
-.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);margin-top:var(--sc-7)}
-.way{background:var(--ink);color:#fff;border-radius:16px;padding:clamp(1.25rem,2.6vw,2.4rem);display:grid;gap:var(--sc-3);align-content:start}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem);margin-top:var(--sc-7)}
+.way{background:var(--ink);color:#fff;border-radius:16px;padding:clamp(1.25rem,2.2vw,2rem);display:grid;grid-template-rows:auto 1fr auto auto;gap:var(--sc-3)}
 .way p{line-height:1.55;color:#d9d6e8}
-.way .cta,.way .soon{justify-self:start;margin-top:var(--sc-3)}
-.way .soon{padding:11px 18px;border:2px dashed #ffc928;border-radius:10px;color:var(--bus);font-weight:500}
+.way .cta{width:100%;min-height:56px;margin-top:var(--sc-3);background:var(--bus);color:var(--ink);font-size:var(--sc-t-base)}
+@media (hover:hover) and (pointer:fine){.way .cta:hover{background:#ffe07a}}
+.way small{color:#b9b5cf;line-height:1.5}
+.way small:empty{display:none}
+dialog{border:0;border-radius:18px;padding:var(--sc-6);max-width:min(440px,calc(100vw - 32px));background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0a1533cc}
+dialog ol{margin:var(--sc-4) 0 var(--sc-5);padding-inline-start:1.3em;line-height:1.9}
+dialog svg{display:inline-block;width:22px;height:22px;vertical-align:-5px}
+dialog .cta{width:100%}
 .foot{margin-top:var(--sc-8);padding-top:var(--sc-5);border-top:2px solid #1b1a2e33;display:flex;flex-wrap:wrap;gap:var(--sc-2) var(--sc-6);font-size:var(--sc-t-sm)}
 .play :focus-visible{outline-color:var(--ink)}
-@media (max-width:760px){.ways{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.ways{grid-template-columns:minmax(0,1fr)}}
 
 @media (prefers-reduced-motion:reduce){.rattle,.peek{animation:none}.scope::after{display:none}.world img{transform:none}}
 </style>
@@ -162,7 +177,7 @@ p{margin:0}
 
 <header class="bar">
   <a class="mark" href="#top">הפסקה!</a>
-  <a class="cta" href="#play">איך משחקים בו</a>
+  <a class="cta" href="play.html">שחקו עכשיו</a>
 </header>
 
 <main id="top">
@@ -182,9 +197,11 @@ p{margin:0}
         </svg></div></div></div>
       <p class="slip a">משחק רדיפה תלת־ממדי בבית ספר עם שתי קומות. לבד מול המחשב, או עד 8 שחקנים בחדר אחד.</p>
       <p class="slip b">מישהו נעול פה בפנים. גללו כדי לפתוח.</p>
+      <canvas id="burst" aria-hidden="true"></canvas>
       <div class="hunt" data-sc-cue="0.72">
         <strong>הבריון יצא לצוד</strong>
         <p>תברחו, תתחבאו, ותצילו את החברים מהלוקרים לפני שהפעמון מצלצל.</p>
+        <a class="cta big" href="play.html">שחקו עכשיו</a>
       </div>
     </div>
   </section>
@@ -240,7 +257,7 @@ p{margin:0}
     <div class="sc-wrap">
       <div data-sc-in>
         <h2>ארבע דרכים לעכב בריון</h2>
-        <p class="lead">הפריטים מרחפים ברחבי בית הספר. אוספים אחד, ומשתמשים בו עם המקש Q ברגע הנכון.</p>
+        <p class="lead">הפריטים מרחפים ברחבי בית הספר. אוספים אחד, ומשתמשים בו ברגע הנכון, עם המקש Q או בכפתור בטלפון.</p>
       </div>
       <div class="kit" data-sc-in data-sc-stagger="80">
         <article><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 22c-6 22-30 34-48 34 6 8 26 10 40 0 0 14-4 26-14 34 16 0 26-14 28-30 8 12 22 18 38 14-14-6-30-26-34-52z" fill="#ffd93b" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round"/><path d="M56 22l2-12h8l4 12z" fill="#6b4a1e" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round"/></svg><h3>קליפת בננה</h3><p>הבריון מחליק, מסתחרר ומפיל את מי שסחב.</p></article>
@@ -282,18 +299,19 @@ p{margin:0}
       <div data-sc-in>
         <h2>מה חדש</h2>
         <dl>
+          <div><dt>בדפדפן ובטלפון</dt><dd>אותו משחק בכל מקום, עם כפתורי מגע לאייפון ולאנדרואיד.</dd></div>
+          <div><dt>צלילים</dt><dd>פעמון, טריקת לוקרים, והצעדים הכבדים של הבריון שמזהירים אתכם.</dd></div>
+          <div><dt>צ׳אט קולי</dt><dd>שומעים רק את מי שקרוב אליכם. המיקרופון סגור עד שפותחים אותו.</dd></div>
           <div><dt>בריון חכם יותר</dt><dd>חוסם את הדרך, זוכר איפה נעלמתם ובודק את הלוקרים הקרובים.</dd></div>
-          <div><dt>יותר ילדים</dt><dd>שבעה ילדים בכל משחק, במקום ארבעה.</dd></div>
-          <div><dt>לובי חדש</dt><dd>הדמות שלכם עומדת מול בית הספר, עם חברים ובריון.</dd></div>
-          <div><dt>פריטים ומכ״ם</dt><dd>ארבעה פריטים לילדים, והבזק מיקומים לבריון.</dd></div>
+          <div><dt>שבעה ילדים, ארבעה פריטים ומכ״ם</dt><dd>יותר בלגן במסדרונות, ויותר דרכים להתחמק.</dd></div>
         </dl>
       </div>
       <div data-sc-in>
-        <h2>מה בדרך</h2>
+        <h2>ככה משחקים</h2>
         <dl>
-          <div><dt>צלילים</dt><dd>פעמון, טריקת לוקרים, והצעדים הכבדים של הבריון. כבר נכתב, ויגיע בגרסה הבאה.</dd></div>
-          <div><dt>משחק בדפדפן</dt><dd>אותו בית ספר, בלי התקנה. בבנייה עכשיו.</dd></div>
-          <div><dt>צ׳אט קולי</dt><dd>שומעים רק את מי שקרוב אליכם. מחכה להפעלה.</dd></div>
+          <div><dt>בטלפון</dt><dd>אגודל שמאל זז, ועד הקצה רצים. אגודל ימין מזיז את המצלמה. הכפתור הירוק תופס, מציל ומתחבא. מחזיקים לרוחב.</dd></div>
+          <div><dt>במחשב</dt><dd>WASD לתנועה, Shift לריצה, עכבר למצלמה, E לפעולה, Q לפריט, M למיקרופון.</dd></div>
+          <div><dt>עם חברים</dt><dd>אחד פותח משחק מרובה משתתפים ושולח את קוד החדר. מהטלפון, מהדפדפן ומהמחשב נכנסים לאותו חדר.</dd></div>
         </dl>
       </div>
     </div>
@@ -303,8 +321,9 @@ p{margin:0}
     <div class="sc-wrap">
       <h2 data-sc-in>הפעמון עוד מעט מצלצל</h2>
       <div class="ways" data-sc-in data-sc-stagger="90">
-        <article class="way"><h3>בדפדפן</h3><p>פותחים ומשחקים לבד מול המחשב, בלי להתקין כלום.</p><span class="soon">בקרוב. הגרסה לדפדפן בבנייה</span></article>
-        <article class="way"><h3>במחשב Windows</h3><p>מתקינים פעם אחת, והמשחק מתעדכן לבד בכל גרסה חדשה.</p><span class="soon">בקרוב. ההתקנה עוד לא פתוחה להורדה</span></article>
+        <article class="way"><h3>בדפדפן</h3><p>פותחים ומשחקים, בלי להתקין כלום.</p><a class="cta" href="play.html">שחקו עכשיו</a></article>
+        <article class="way"><h3>אייפון ואנדרואיד</h3><p>המשחק מקבל אייקון במסך הבית ונפתח במסך מלא. אין צורך בחנות אפליקציות, והוא מתעדכן לבד.</p><button class="cta" type="button" id="addPhone">התקינו בטלפון</button><small id="phoneNote"></small></article>
+        <article class="way"><h3>במחשב Windows</h3><p>הגרפיקה הכי יפה. בכל הפעלה המשחק בודק אם יש גרסה חדשה ומתעדכן לבד.</p><a class="cta" href="download/Hafsaka-Setup.exe" download>הורידו למחשב</a><small>Windows עשוי להזהיר שהמפתח לא מוכר, כי ההתקנה לא חתומה.</small></article>
       </div>
       <footer class="foot">
         <span>הפסקה! נבנה ב־Unity. האתר נבנה עם scroll-craft, רישיון MIT.</span>
@@ -315,6 +334,91 @@ p{margin:0}
 </main>
 
 <script src="scrollcraft.js"></script>
-<script>ScrollCraft.mount(document.body);</script>
+<dialog id="how" aria-labelledby="howT"><h3 id="howT">התקנה בטלפון</h3><ol id="howL"></ol><button class="cta" type="button" id="howX">הבנתי</button></dialog>
+<script>
+{
+  ScrollCraft.mount(document.body);
+  const $ = i => document.getElementById(i), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- the first scroll plays the whole entrance: the door bursts open and pulls you in ---------- */
+  const open = document.querySelector(".open"), cv = $("burst"), g = cv.getContext("2d");
+  let playing = false, armed = scrollY < 8, bits = [], raf = 0;
+  const endY = () => (open.offsetHeight - innerHeight) * .88;
+  const spawn = () => {
+    const d = Math.min(devicePixelRatio || 1, 2), W = cv.width = cv.clientWidth * d, H = cv.height = cv.clientHeight * d, k = Math.min(W, H);
+    const cols = ["#fdf3dc", "#ffffff", "#ffc928", "#ff6a5f", "#9fd0ff"];
+    bits = Array.from({length: innerWidth < 700 ? 60 : 110}, (_, i) => {
+      const a = Math.random() * 6.283, s = (.35 + Math.random() * 1.1) * k;
+      return {x: W / 2 + (Math.random() - .5) * k * .2, y: H * .55 + (Math.random() - .5) * k * .3, vx: Math.cos(a) * s, vy: Math.sin(a) * s - k * .35,
+        r: Math.random() * 6.283, vr: (Math.random() - .5) * 12, w: k * (.018 + Math.random() * .045), c: cols[i % cols.length], kind: i % 7, life: 1.5 + Math.random() * .9, z: .5};
+    });
+  };
+  const paint = dt => {
+    g.clearRect(0, 0, cv.width, cv.height);
+    for (const b of bits) {
+      b.life -= dt; if (b.life <= 0) continue;
+      b.vy += cv.height * .9 * dt; b.vx *= 1 - .9 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt; b.z += dt * .9;
+      g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.scale(b.z, b.z * Math.cos(b.r * 1.7)); g.globalAlpha = Math.min(1, b.life * 2);
+      if (b.kind === 0) {            // banana peel
+        g.strokeStyle = "#ffd93b"; g.lineWidth = b.w * .5; g.lineCap = "round"; g.beginPath(); g.arc(0, 0, b.w, .3, 2.6); g.stroke();
+      } else {                       // homework, torn out of the notebook
+        g.fillStyle = b.c; g.fillRect(-b.w, -b.w * 1.3, b.w * 2, b.w * 2.6);
+        g.fillStyle = "#1b1a2e33"; for (let i = -2; i < 3; i++) g.fillRect(-b.w * .7, i * b.w * .45, b.w * 1.4, b.w * .09);
+      }
+      g.restore();
+    }
+    bits = bits.filter(b => b.life > 0);
+  };
+  const enter = () => {
+    if (playing) return;
+    playing = true; armed = false;
+    const root = document.documentElement, was = root.style.scrollBehavior, from = scrollY, T = 3100;
+    root.style.scrollBehavior = "auto";
+    let t0 = 0, last = 0, burst = false;
+    const step = t => {
+      t0 = t0 || t; const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      const k = Math.min(1, (t - t0) / T);
+      // rattle a beat, swing the door, then fly through it
+      const e = k < .12 ? k / .12 * .03 : .03 + .97 * (1 - Math.pow(1 - (k - .12) / .88, 2.4));
+      if (playing) scrollTo(0, from + (endY() - from) * e);
+      if (!burst && e > .16) { burst = true; spawn(); }
+      if (bits.length) paint(dt);
+      if (k < 1 || bits.length) raf = requestAnimationFrame(step); else { raf = 0; g.clearRect(0, 0, cv.width, cv.height); }
+      if (k >= 1 || !playing) { playing = false; root.style.scrollBehavior = was; }
+    };
+    raf = requestAnimationFrame(step);
+  };
+  let ty = 0;
+  addEventListener("pointerdown", e => { if (playing && e.pointerType === "mouse") playing = false; });   // a click hands control back
+  addEventListener("click", e => { if (playing && e.target.closest("a,button")) playing = false; }, true);
+  if (!reduce) {
+    addEventListener("wheel", e => { if (playing) e.preventDefault(); else if (armed && e.deltaY > 0 && !e.ctrlKey) { e.preventDefault(); enter(); } }, {passive: false});
+    addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, {passive: true});
+    addEventListener("touchmove", e => { if (playing) { if (e.cancelable) e.preventDefault(); } else if (armed && e.touches.length === 1 && ty - e.touches[0].clientY > 6) { if (e.cancelable) e.preventDefault(); enter(); } }, {passive: false});
+    addEventListener("keydown", e => { if (armed && !playing && ["ArrowDown", "PageDown", " "].includes(e.key) && !/^(A|BUTTON|INPUT)$/.test(e.target.tagName)) { e.preventDefault(); enter(); } });
+    addEventListener("scroll", () => { if (!playing && scrollY < 8 && !raf) armed = true; else if (!playing && scrollY > 60) armed = false; }, {passive: true});
+  }
+
+  /* ---------- install ---------- */
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  const share = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2b62d9\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V3m-4 4 4-4 4 4M7 11H5v10h14V11h-2\"/></svg>";
+  let ask = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; });
+  addEventListener("appinstalled", () => { ask = null; $("phoneNote").textContent = "הותקן! חפשו את הלוקר במסך הבית."; });
+  if (!ios && !android) $("phoneNote").textContent = "פתחו את האתר הזה בטלפון ולחצו שם על הכפתור.";
+  $("addPhone").addEventListener("click", async () => {
+    if (ask && android) { ask.prompt(); ask = null; return; }
+    $("howL").innerHTML = (ios
+      ? ["פותחים את האתר הזה ב-Safari", "לוחצים על כפתור השיתוף " + share, "בוחרים ״הוספה למסך הבית״", "לוחצים ״הוסף״. האייקון של הלוקר מחכה במסך הבית"]
+      : android
+      ? ["פותחים את האתר הזה ב-Chrome", "לוחצים על שלוש הנקודות למעלה", "בוחרים ״התקנת האפליקציה״ או ״הוספה למסך הבית״"]
+      : ["פותחים את האתר הזה בטלפון", "באייפון: ב-Safari, כפתור השיתוף " + share + " ואז ״הוספה למסך הבית״", "באנדרואיד: ב-Chrome, הכפתור ״התקינו בטלפון״ כאן באתר"]
+    ).map(x => "<li>" + x + "</li>").join("");
+    $("how").showModal();
+  });
+  $("howX").addEventListener("click", () => $("how").close());
+}
+</script>
 </body>
 </html>
