@@ -1,1 +1,1 @@
-const HAFSAKA_VERSION = '0.7.1';
+const HAFSAKA_VERSION = '0.7.2';
