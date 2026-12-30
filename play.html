@@ -78,6 +78,13 @@ button{font:700 24px Rubik,sans-serif;min-height:60px;padding:0 34px;border:0;bo
     awake(); document.addEventListener('visibilitychange', () => { if (!document.hidden) awake(); });
   };
 
+  // Every touch makes the engine draw a frame from inside the browser's touch event. Browsers with native
+  // "Suspending" refuse that call, so each tap threw an error. It never really waits here: call it directly.
+  if (WebAssembly.Suspending) {
+    const Native = WebAssembly.Suspending;
+    WebAssembly.Suspending = function (f) { return f.name === '_JS_CallAsLongAsNoExceptionsSeen' ? (cb => { f(cb); }) : new Native(f); };
+  }
+
   // the big files come straight from the storage behind the site; locally they sit next to this page
   const from = /^(localhost|127\.)/.test(location.hostname) ? '' : 'https://coolgrizlly.github.io/hafsaka/', v = '?v=' + HAFSAKA_VERSION;
   if (typeof createUnityInstance !== 'function') msg.textContent = 'קובצי המשחק לא נטענו. רעננו את הדף ונסו שוב.';
