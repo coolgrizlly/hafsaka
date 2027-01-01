@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Zero Line City · Chapter 1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="A cinematic 3D story game. The sun froze halfway through sunrise. Every punch costs a memory.">
+<meta name="claude:search" content="Zero Line City, 3D browser action game, Chapter 1 The Frozen Dawn">
+<meta name="theme-color" content="#0c0d10"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head><body data-screen="load">
+<canvas id="view"></canvas>
+<div id="touch"><div id="stick"><i></i></div>
+  <button data-act="light" class="b1">HIT</button><button data-act="heavy" class="b2">HEAVY</button><button data-act="dodge" class="b3">DODGE</button><button data-act="jump" class="b4">JUMP</button><button data-act="power" class="b5"><b>SUN</b></button><button data-act="lock" class="b6">LOCK</button></div>
+<div id="hud">
+  <div id="vital"><svg viewBox="0 0 220 96" aria-hidden="true"><defs><clipPath id="hz"><rect x="0" y="0" width="220" height="72"/></clipPath><radialGradient id="sg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3d2"/><stop offset=".6" stop-color="#ffb04a"/><stop offset="1" stop-color="#ff6a24"/></radialGradient></defs>
+    <g clip-path="url(#hz)"><circle id="sun" cx="52" cy="112" r="30" fill="url(#sg)"/></g><circle cx="52" cy="72" r="38" fill="none" stroke="#fff" stroke-opacity=".16" stroke-dasharray="2 5" clip-path="url(#hz)"/>
+    <rect x="0" y="71" width="220" height="4" rx="2" fill="#fff" fill-opacity=".16"/><rect id="lag" x="0" y="71" width="220" height="4" rx="2" fill="#ff5a3a"/><rect id="hp" x="0" y="71" width="220" height="4" rx="2" fill="#fff"/></svg><p id="ready">Sun ready</p></div>
+  <ol id="mems"></ol>
+  <p id="goal"></p><div id="way"><i></i><span></span></div><div id="tip"><kbd></kbd><span></span></div><p id="note"></p>
+  <div id="boss"><p></p><div><i class="l"></i><i class="h"></i><s></s><s></s></div></div>
+  <p id="combo"></p><div id="bars"></div><div id="reticle"></div><button id="pauseb" aria-label="Pause"><i></i><i></i></button>
+</div>
+<div id="lost"><small>Memory lost</small><p></p><span></span></div>
+<div id="film"><div class="t"></div><div class="b"></div><button id="skip">Skip</button></div>
+<div id="title"><h2></h2><p></p></div><div id="vig"></div><div id="null"></div>
+<p id="sub" aria-live="polite"><b></b><span></span></p>
+<main id="ui">
+  <section data-s="load"><h1>Zero Line City</h1><div class="hl"><i id="bar"></i></div><p id="pct">Loading the city</p></section>
+  <section data-s="menu"><h1>Zero Line City</h1><p class="lead">The sun froze halfway through sunrise. Every punch costs a memory.</p><nav><button data-go="new">Start Chapter 1</button><button data-go="cont" hidden>Continue</button><button data-go="set">Settings</button><button data-go="how">Controls</button></nav><p class="foot">Best with headphones</p></section>
+  <section data-s="pause"><h2>Paused</h2><nav><button data-go="resume">Resume</button><button data-go="retry">Restart from checkpoint</button><button data-go="set">Settings</button><button data-go="how">Controls</button><button data-go="quit">Quit to title</button></nav></section>
+  <section data-s="set"><h2>Settings</h2><form>
+    <label>Master volume<input type="range" name="master" min="0" max="1" step=".05"></label><label>Music<input type="range" name="music" min="0" max="1" step=".05"></label><label>Effects<input type="range" name="sfx" min="0" max="1" step=".05"></label><label>Voices<input type="range" name="voice" min="0" max="1" step=".05"></label>
+    <label>Difficulty<select name="diff"><option value="story">Story</option><option value="normal">Normal</option><option value="hard">Hard</option></select></label><label>Graphics<select name="q"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+    <label>Camera speed<input type="range" name="sens" min=".4" max="2" step=".1"></label><label>Invert camera<input type="checkbox" name="invert"></label><label>Camera shake<input type="checkbox" name="shake"></label></form><nav><button data-go="back">Back</button></nav></section>
+  <section data-s="how"><h2>Controls</h2><table><thead><tr><th></th><th>Keyboard</th><th>Gamepad</th><th>Touch</th></tr></thead><tbody></tbody></table><nav><button data-go="back">Back</button></nav></section>
+  <section data-s="dead"><h2>The light goes out</h2><nav><button data-go="retry">Get up</button><button data-go="quit">Quit to title</button></nav></section>
+  <section data-s="end"><h2>The Frozen Dawn</h2><p class="lead">Chapter 1 complete</p><dl></dl><ol class="kept"></ol><nav><button data-go="new">Play again</button><button data-go="quit">Title screen</button></nav><p class="foot">Chapter 2, Harbor Monster, comes next.</p></section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body></html>

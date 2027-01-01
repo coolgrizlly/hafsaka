@@ -1,0 +1,4 @@
+// Writes the voice script as a table. node tools/voice-table.mjs
+import fs from 'fs'; import {LINES, CAST} from '../js/script-data.js'; const r = new URL('..', import.meta.url).pathname, L = Object.entries(LINES);
+fs.writeFileSync(r + 'VOICE_SCRIPT.md', `# Voice script, Chapter 1\n\nEach line plays \`audio/{character}/{line_id}.mp3\`. Replace a file with the same name to change the voice; delete it and the browser's own speech reads the line instead.\n\n| line_id | character | text | emotion |\n|---|---|---|---|\n` + L.map(([id, [c, t, e]]) => `| ${id} | ${c} | ${t} | ${e} |`).join('\n') + '\n');
+const q = s => `"${s.replace(/"/g, '""')}"`; fs.writeFileSync(r + 'VOICE_SCRIPT.csv', 'line_id,character,text,emotion\n' + L.map(([id, [c, t, e]]) => [id, c, q(t), q(e)].join(',')).join('\n') + '\n'); console.log(L.length, 'lines');

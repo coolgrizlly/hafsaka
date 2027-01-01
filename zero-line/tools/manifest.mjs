@@ -1,0 +1,3 @@
+// Byte totals for the loading bar. Run after changing models or audio: node tools/manifest.mjs
+import fs from 'fs'; const r = new URL('..', import.meta.url).pathname, sz = f => fs.statSync(r + f).size, dir = d => fs.readdirSync(r + d).filter(f => f.endsWith('.mp3')).reduce((a, f) => a + sz(d + '/' + f), 0);
+const m = {audio: fs.readdirSync(r + 'audio').reduce((a, d) => a + dir('audio/' + d), 0), models: {hi: 0, lo: 0}}; for (const w of ['hero', 'glared', 'lamplighter']) for (const t of ['hi', 'lo']) m.models[t] += sz(`models/${w}_${t}.glb`); fs.writeFileSync(r + 'manifest.json', JSON.stringify(m)); console.log(m);

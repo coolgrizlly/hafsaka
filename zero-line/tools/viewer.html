@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#222}canvas{display:block}</style><base href="../"><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type=module>
+import * as THREE from 'three'; import {character,dress} from './js/load.js'; import {Rig,P} from './js/rig.js'; import * as A from './js/poses.js'; import {texturesLeft} from './js/materials.js';
+document.baseURI; const q=new URLSearchParams(location.search), W=+q.get('w')||900,H=+q.get('h')||700;
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;
+const s=new THREE.Scene();s.background=new THREE.Color('#4a4a50');const e=new THREE.Scene();e.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.MeshBasicMaterial({side:1,color:'#6a6460'})));
+for(const [x,y,z,c,k] of [[7,5,6,'#fff0e0',7],[-9,2,2,'#9fd0e0',5],[-5,2,-8,'#ff9a5c',9]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(4,7),new THREE.MeshBasicMaterial({side:2,color:new THREE.Color(c).multiplyScalar(k)}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)}
+s.environment=new THREE.PMREMGenerator(r).fromScene(e,.02).texture;s.environmentIntensity=.6;const k=new THREE.DirectionalLight('#fff1e2',2.6);k.position.set(2.3,4.2,3.4);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.normalBias=.01;Object.assign(k.shadow.camera,{left:-4,right:4,top:4,bottom:-4});s.add(k);const f=new THREE.DirectionalLight('#ffa873',3);f.position.set(-2.6,2.2,-4);s.add(f);
+const g=new THREE.Mesh(new THREE.PlaneGeometry(40,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#333'}));g.receiveShadow=true;s.add(g);
+const cam=new THREE.PerspectiveCamera(30,W/H,.05,50);const C={};
+window.show=async(list,cp,ct,fov=30)=>{for(const c in C)C[c].o.visible=false;cam.fov=fov;cam.updateProjectionMatrix();
+ for(const [id,who,hi,x,ry,pose,face,heat,lid] of list){let c=C[id];if(!c){const t=await character(who,hi);const d=dress(t);s.add(d.scene);c=C[id]={o:d.scene,rig:new Rig(d.scene),m:d.mat};if(who==='lamplighter'){const w=new THREE.Group();for(const n of['post','postlamp']){const o=d.scene.getObjectByName(n);w.add(o)}d.scene.add(w);c.rig.weapon=w}}
+  c.o.visible=true;c.o.position.set(x,0,0);c.o.rotation.y=ry;c.o.updateMatrixWorld(true);c.rig.want=face||{};c.rig.gaze=new THREE.Vector3(...cp);c.rig.lid=lid||0;c.rig.blink=3;const p=typeof pose==='string'?(A.POSES[pose]||P()):Array.isArray(pose)?A.at(...pose):P();for(let i=0;i<25;i++)c.rig.apply(p,.1);c.rig.blink=3;c.rig.apply(p,.001);if(heat)for(const m in c.m)if(c.m[m].userData.u)c.m[m].userData.u.uHeat.value=heat}
+ while(texturesLeft())await new Promise(r=>setTimeout(r,50));cam.position.set(...cp);cam.lookAt(...ct);r.render(s,cam);return r.domElement.toDataURL('image/jpeg',.88)};window.ready=1;
+</script>
